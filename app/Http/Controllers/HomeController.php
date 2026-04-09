@@ -31,6 +31,6 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
-        return view('home', compact('galeries', 'petaSekolah', 'kategoris', 'posts'));
+        return view('beranda', compact('galeries', 'petaSekolah', 'kategoris', 'posts'));
     }
 }

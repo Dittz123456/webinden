@@ -7,7 +7,7 @@ use App\Http\Controllers\FotoController;
 use App\Http\Controllers\PostController;
 
 // Halaman utama
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('beranda');
 
 // Resource routes untuk Galery
 Route::resource('galery', GaleryController::class);
