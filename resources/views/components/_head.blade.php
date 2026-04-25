@@ -14,7 +14,30 @@
             background: #F9F9FC;
             margin: 0;
             padding: 0;
+            overflow-x: hidden;
         }
+
+        /* ===== CAROUSEL LIMITER ===== */
+        .main-carousel {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 24px;
+        }
+
+        .flickity-viewport {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .flickity-slider {
+            overflow: hidden;
+        }
+
+        .featured-news-card {
+            width: 100%;
+        }
+        /* ============================= */
 
         /* Navbar */
         .nav-link {

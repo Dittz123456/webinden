@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
 @include('components._head')
-<body class="font-[Poppins] bg-[#F9F9FC]">
+<body class="font-[Poppins]" style="background: #0F0A1A;">
 
     @include('components._navbar')
 
-    <main>
+    <main style="background: #0F0A1A;">
         @include('components._galeri')
 
-        <section class="max-w-[1130px] mx-auto" style="margin-top: 72px;">
+        <section style="background: #0F0A1A; max-width: 1280px; margin: 72px auto 0; padding: 0 24px;">
             <div class="flex" style="gap: 30px;">
                 @include('components._informasi')
                 @include('components._agenda')

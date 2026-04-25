@@ -1,36 +1,48 @@
 <?php
-
 namespace App\Http\Controllers;
 
+use App\Models\Foto;
 use App\Models\Galery;
-use App\Models\Kategori;
 use App\Models\Post;
+use Illuminate\Routing\Controller;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        // Ambil galeri dengan relasi kategori dan fotos
-        $galeries = Galery::with(['kategori', 'fotos'])
-            ->published()
-            ->latest('id')
-            ->take(5)
-            ->get();
+        $posts = Post::latest()->limit(6)->get();
 
-        // Ambil galeri berdasarkan kategori 'Peta Sekolah'
-        $petaSekolah = Galery::whereHas('kategori', function ($query) {
-            $query->where('nama', 'Peta Sekolah');
-        })->with('fotos')->published()->first();
+        $agendas = Post::whereHas('kategori', function($q) {
+            $q->where('nama', 'Agenda');
+        })->latest()->limit(3)->get();
 
-        // Ambil semua kategori
-        $kategoris = Kategori::withCount('galeries')->get();
+        $galeries = Galery::with('fotos')->latest()->limit(6)->get();
 
-        // Ambil posts terbaru dengan relasi kategori
-        $posts = Post::with(['kategori', 'user'])
-            ->latest()
-            ->take(5)
-            ->get();
+        $fotos = Foto::latest()->limit(12)->get();
 
-        return view('beranda', compact('galeries', 'petaSekolah', 'kategoris', 'posts'));
+        return view('beranda', compact('posts', 'agendas', 'galeries', 'fotos'));
+    }
+
+    public function dashboard()
+    {
+        $totalPosts = Post::count();
+        $totalGaleries = Galery::count();
+        $totalFotos = Foto::count();
+
+        $recentPosts = Post::latest()->limit(5)->get();
+        $recentGaleries = Galery::latest()->limit(5)->get();
+        $recentFotos = Foto::latest()->limit(5)->get();
+
+        $chartData = Post::latest()->limit(10)->get();
+
+        return view('dashboard', compact(
+            'totalPosts',
+            'totalGaleries',
+            'totalFotos',
+            'recentPosts',
+            'recentGaleries',
+            'recentFotos',
+            'chartData'
+        ));
     }
 }

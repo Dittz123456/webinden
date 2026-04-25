@@ -36,7 +36,7 @@ class PostsForm
                             ->default('draft')
                             ->required(),
 
-                      Textarea::make('isi')  // konten -> isi
+                        Textarea::make('isi')
                             ->label('Konten')
                             ->rows(5)
                             ->columnSpanFull(),
@@ -45,12 +45,9 @@ class PostsForm
 
                 Section::make('Upload Foto')
                     ->schema([
-                        FileUpload::make('fotos')
-                            ->label('Foto-foto')
+                        FileUpload::make('gambar') // ✅ sesuai kolom di tabel posts
+                            ->label('Foto Utama')
                             ->image()
-                            ->multiple()
-                            ->reorderable()
-                            ->maxFiles(10)
                             ->disk('public')
                             ->directory('fotos')
                             ->columnSpanFull(),

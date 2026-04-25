@@ -9,10 +9,21 @@ html {
 body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100vw;
 }
 
 a {
     text-decoration: none;
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+.container-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
 /* ========================================
@@ -22,6 +33,11 @@ a {
     position: sticky;
     top: 12px;
     z-index: 50;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     transition: box-shadow 0.3s ease;
@@ -86,11 +102,35 @@ a {
 }
 
 /* ========================================
-   HERO SLIDER
+   HERO SLIDER / CAROUSEL
    ======================================== */
+
+/* Wrapper pembatas carousel */
+.carousel-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.main-carousel {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
 .flickity-viewport {
     border-radius: 16px;
     overflow: hidden;
+}
+
+/* Paksa flickity tidak keluar dari wrapper */
+.flickity-slider {
+    height: 100%;
+}
+
+.featured-news-card {
+    width: 100%;
+    left: 0 !important;
 }
 
 .featured-news-card .thumbnail {
@@ -229,7 +269,7 @@ a {
 }
 
 /* ========================================
-   MAP SECTION IMG HOVER
+   MAP SECTION
    ======================================== */
 #Peta-Sekolah img {
     transition: transform 0.6s ease;
@@ -351,7 +391,6 @@ a {
         opacity: 0;
         transform: translateY(14px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -362,14 +401,6 @@ section {
     animation: fadeUp 0.5s ease-out both;
 }
 
-section:nth-of-type(2) {
-    animation-delay: 0.05s;
-}
-
-section:nth-of-type(3) {
-    animation-delay: 0.1s;
-}
-
-section:nth-of-type(4) {
-    animation-delay: 0.15s;
-}
+section:nth-of-type(2) { animation-delay: 0.05s; }
+section:nth-of-type(3) { animation-delay: 0.1s; }
+section:nth-of-type(4) { animation-delay: 0.15s; }

@@ -8,4 +8,31 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* === Warna Background === */
+    --color-bg-primary: #0D1117;
+    --color-bg-secondary: #161B22;
+    --color-bg-card: #1E2736;
+    --color-bg-tertiary: #1C2333;
+
+    /* === Warna Aksen === */
+    --color-accent-orange: #E8632A;
+    --color-accent-gold: #C9A84C;
+    --color-accent-cream: #F5ECD7;
+
+    /* === Warna Teks === */
+    --color-text-primary: #EAE6DF;
+    --color-text-secondary: #9BA8B5;
+    --color-text-muted: #5C6B7A;
+
+    /* === Border === */
+    --color-border: rgba(255, 255, 255, 0.07);
+}
+
+/* Base global */
+@layer base {
+    body {
+        background-color: var(--color-bg-primary);
+        color: var(--color-text-primary);
+    }
 }

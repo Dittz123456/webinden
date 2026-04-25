@@ -8,11 +8,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css" />
     <title>SMK Indonesia Digital - Website Galeri Sekolah</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { overflow-x: hidden; }
+
+        /* Fix Flickity agar tidak full layar */
+        #Galeri-Sekolah .carousel-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        #Galeri-Sekolah .main-carousel {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .flickity-viewport {
+            border-radius: 16px;
+        }
+        .featured-news-card {
+            width: 100%;
+        }
+    </style>
 </head>
 <body class="font-[Poppins] bg-[#F9F9FC]" style="padding-bottom: 0;">
 
     <!-- NAVBAR -->
-    <nav id="Navbar" class="max-w-[1130px] mx-auto flex justify-between items-center bg-white rounded-full" style="margin-top: 20px; padding: 10px 12px 10px 20px; box-shadow: 0 2px 16px rgba(0,0,0,0.04);">
+    <nav id="Navbar" class="max-w-7xl mx-auto flex justify-between items-center bg-white rounded-full" style="margin-top: 20px; padding: 10px 12px 10px 20px; box-shadow: 0 2px 16px rgba(0,0,0,0.04);">
         <a href="{{ route('home') }}" class="flex items-center" style="gap: 10px;">
             <div class="flex items-center justify-center bg-[#FF6B18] text-white" style="width: 34px; height: 34px; border-radius: 8px;">
                 <img src="{{ asset('assets/images/icons/courthouse.svg') }}" alt="icon" style="width: 18px; height: 18px; filter: invert(1);" />
@@ -26,69 +47,72 @@
             <a href="{{ route('home') }}#Peta-Sekolah" class="nav-link">Peta</a>
             <div style="width: 1px; height: 20px; background: #E8EBF4; margin: 0 8px;"></div>
             @auth
-            <a href="{{ url('/admin') }}" class="nav-cta">Dashboard</a>
+                <a href="{{ url('/admin') }}" class="nav-cta">Dashboard</a>
             @else
-            <a href="{{ url('/admin') }}" class="nav-cta">Login</a>
+                <a href="{{ url('/admin') }}" class="nav-cta">Login</a>
             @endauth
         </div>
     </nav>
 
     <!-- GALERI CAROUSEL -->
     <section id="Galeri-Sekolah" style="margin-top: 48px;">
-        <div class="max-w-[1130px] mx-auto text-center" style="margin-bottom: 28px;">
+        <div class="max-w-7xl mx-auto px-6 text-center" style="margin-bottom: 28px;">
             <span class="section-badge">GALERI SEKOLAH</span>
             <h2 class="section-title">Dokumentasi Kegiatan<br>Pertanian SMK Al-Hafidz</h2>
         </div>
 
-        <div class="main-carousel max-w-[1130px] mx-auto">
-            @forelse($galeries as $galery)
-                @php
-                    $firstFoto = $galery->fotos->first();
-                    $galeryJudul = $galery->judul ?? 'Galeri Sekolah';
-                    $galeryDate  = $galery->created_at->translatedFormat('d F, Y');
-                @endphp
-                <div class="featured-news-card relative w-full flex shrink-0 overflow-hidden" style="height: 440px; border-radius: 16px;">
-                    @if($firstFoto)
-                        <img src="{{ asset('storage/' . $firstFoto->gambar) }}" class="thumbnail absolute w-full h-full object-cover" alt="{{ $galeryJudul }}" />
-                    @else
-                        <div class="absolute w-full h-full bg-gray-300 flex items-center justify-center">
-                            <span class="text-gray-500">Tidak ada foto</span>
-                        </div>
-                    @endif
-                    <div class="absolute w-full h-full z-10" style="background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);"></div>
-                    <div class="w-full flex items-end justify-between relative z-20" style="padding: 40px;">
-                        <div class="flex flex-col" style="gap: 8px; max-width: 680px;">
-                            <span style="color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">
-                                {{ $galery->kategori->nama ?? 'Galeri Sekolah' }}
-                            </span>
-                            <span class="font-bold text-white" style="font-size: 30px; line-height: 1.25;">
-                                {{ $galeryJudul }}
-                            </span>
-                            <p style="color: rgba(255,255,255,0.45); font-size: 13px;">{{ $galeryDate }}</p>
-                        </div>
-                        <div class="flex items-center" style="gap: 10px; margin-bottom: 20px;">
-                            <button class="button--previous slider-btn"><img src="{{ asset('assets/images/icons/arrow.svg') }}" alt="arrow" style="width: 14px; height: 14px;" /></button>
-                            <button class="button--next slider-btn rotate-180"><img src="{{ asset('assets/images/icons/arrow.svg') }}" alt="arrow" style="width: 14px; height: 14px;" /></button>
-                        </div>
-                    </div>
-                </div>
-            @empty
-                <div class="featured-news-card relative w-full flex shrink-0 overflow-hidden" style="height: 440px; border-radius: 16px;">
-                    <img src="{{ asset('assets/images/thumbnails/cover.png') }}" class="thumbnail absolute w-full h-full object-cover" alt="galeri" />
-                    <div class="absolute w-full h-full z-10" style="background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);"></div>
-                    <div class="w-full flex items-end justify-between relative z-20" style="padding: 40px;">
-                        <div class="flex flex-col" style="gap: 8px; max-width: 680px;">
-                            <span style="color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">Galeri Sekolah</span>
-                            <span class="font-bold text-white" style="font-size: 30px; line-height: 1.25;">Belum Ada Galeri — Tambahkan via Dashboard</span>
+        {{-- Wrapper untuk batasi lebar carousel --}}
+        <div class="carousel-wrapper">
+            <div class="main-carousel">
+                @forelse($galeries as $galery)
+                    @php
+                        $firstFoto = $galery->fotos->first();
+                        $galeryJudul = $galery->judul ?? 'Galeri Sekolah';
+                        $galeryDate  = $galery->created_at->translatedFormat('d F, Y');
+                    @endphp
+                    <div class="featured-news-card relative w-full flex shrink-0" style="height: 440px; border-radius: 16px; overflow: hidden;">
+                        @if($firstFoto)
+                            <img src="{{ asset('storage/' . $firstFoto->gambar) }}" class="thumbnail absolute w-full h-full object-cover" alt="{{ $galeryJudul }}" />
+                        @else
+                            <div class="absolute w-full h-full bg-gray-300 flex items-center justify-center">
+                                <span class="text-gray-500">Tidak ada foto</span>
+                            </div>
+                        @endif
+                        <div class="absolute w-full h-full z-10" style="background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);"></div>
+                        <div class="w-full flex items-end justify-between relative z-20" style="padding: 40px;">
+                            <div class="flex flex-col" style="gap: 8px; max-width: 680px;">
+                                <span style="color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">
+                                    {{ $galery->kategori->nama ?? 'Galeri Sekolah' }}
+                                </span>
+                                <span class="font-bold text-white" style="font-size: 30px; line-height: 1.25;">
+                                    {{ $galeryJudul }}
+                                </span>
+                                <p style="color: rgba(255,255,255,0.45); font-size: 13px;">{{ $galeryDate }}</p>
+                            </div>
+                            <div class="flex items-center" style="gap: 10px; margin-bottom: 20px;">
+                                <button class="button--previous slider-btn"><img src="{{ asset('assets/images/icons/arrow.svg') }}" alt="arrow" style="width: 14px; height: 14px;" /></button>
+                                <button class="button--next slider-btn rotate-180"><img src="{{ asset('assets/images/icons/arrow.svg') }}" alt="arrow" style="width: 14px; height: 14px;" /></button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endforelse
+                @empty
+                    <div class="featured-news-card relative w-full flex shrink-0" style="height: 440px; border-radius: 16px; overflow: hidden;">
+                        <img src="{{ asset('assets/images/thumbnails/cover.png') }}" class="thumbnail absolute w-full h-full object-cover" alt="galeri" />
+                        <div class="absolute w-full h-full z-10" style="background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);"></div>
+                        <div class="w-full flex items-end justify-between relative z-20" style="padding: 40px;">
+                            <div class="flex flex-col" style="gap: 8px; max-width: 680px;">
+                                <span style="color: rgba(255,255,255,0.5); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">Galeri Sekolah</span>
+                                <span class="font-bold text-white" style="font-size: 30px; line-height: 1.25;">Belum Ada Galeri — Tambahkan via Dashboard</span>
+                            </div>
+                        </div>
+                    </div>
+                @endforelse
+            </div>
         </div>
     </section>
 
     <!-- INFORMASI & AGENDA -->
-    <section class="max-w-[1130px] mx-auto" style="margin-top: 72px;">
+    <section class="max-w-7xl mx-auto px-6" style="margin-top: 72px;">
         <div class="flex" style="gap: 30px;">
 
             <!-- INFORMASI TERKINI -->
@@ -161,7 +185,7 @@
     </section>
 
     <!-- PETA SEKOLAH -->
-    <section id="Peta-Sekolah" class="max-w-[1130px] mx-auto" style="margin-top: 72px;">
+    <section id="Peta-Sekolah" class="max-w-7xl mx-auto px-6" style="margin-top: 72px;">
         <div class="text-center" style="margin-bottom: 28px;">
             <span class="section-badge">PETA SEKOLAH</span>
             <h2 class="section-title">Denah & Lokasi Ruangan<br>SMK Indonesia Digital</h2>
@@ -172,29 +196,39 @@
                 <p class="text-[#A3A6AE]" style="font-size: 13px; line-height: 1.7;">
                     Jelajahi denah sekolah kami untuk menemukan ruang kelas, laboratorium komputer, perpustakaan, hingga fasilitas olahraga dengan mudah.
                 </p>
-                @if($petaSekolah && $petaSekolah->fotos->isNotEmpty())
-                <a href="{{ asset('storage/' . $petaSekolah->fotos->first()->file) }}" target="_blank" class="nav-cta" style="width: fit-content; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;">
-                    Lihat Peta HD ↗
-                </a>
+                @isset($petaSekolah)
+                    @if($petaSekolah->fotos->isNotEmpty())
+                        <a href="{{ asset('storage/' . $petaSekolah->fotos->first()->file) }}" target="_blank" class="nav-cta" style="width: fit-content; margin-top: 8px; display: inline-flex; align-items: center; gap: 6px;">
+                            Lihat Peta HD ↗
+                        </a>
+                    @else
+                        <span class="text-[#A3A6AE] font-semibold" style="display: inline-block; padding: 10px 20px; background: #F1F5F9; border-radius: 50px; font-size: 13px; width: fit-content; margin-top: 8px;">Segera Hadir</span>
+                    @endif
                 @else
-                <span class="text-[#A3A6AE] font-semibold" style="display: inline-block; padding: 10px 20px; background: #F1F5F9; border-radius: 50px; font-size: 13px; width: fit-content; margin-top: 8px;">Segera Hadir</span>
-                @endif
+                    <span class="text-[#A3A6AE] font-semibold" style="display: inline-block; padding: 10px 20px; background: #F1F5F9; border-radius: 50px; font-size: 13px; width: fit-content; margin-top: 8px;">Segera Hadir</span>
+                @endisset
             </div>
             <div style="width: 60%; height: 360px;" class="relative">
-                @if($petaSekolah && $petaSekolah->fotos->isNotEmpty())
-                    <img src="{{ asset('storage/' . $petaSekolah->fotos->first()->file) }}" class="w-full h-full object-cover" alt="Peta Sekolah" />
+                @isset($petaSekolah)
+                    @if($petaSekolah->fotos->isNotEmpty())
+                        <img src="{{ asset('storage/' . $petaSekolah->fotos->first()->file) }}" class="w-full h-full object-cover" alt="Peta Sekolah" />
+                    @else
+                        <div class="flex items-center justify-center w-full h-full text-[#A3A6AE] font-medium" style="background: #F1F5F9;">
+                            Peta Sekolah Belum Tersedia
+                        </div>
+                    @endif
                 @else
                     <div class="flex items-center justify-center w-full h-full text-[#A3A6AE] font-medium" style="background: #F1F5F9;">
                         Peta Sekolah Belum Tersedia
                     </div>
-                @endif
+                @endisset
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer style="margin-top: 80px; border-top: 1px solid #EEF0F7; background: white;">
-        <div class="max-w-[1130px] mx-auto flex justify-between items-center" style="padding: 24px 0;">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center" style="padding-top: 24px; padding-bottom: 24px;">
             <div class="flex items-center" style="gap: 8px;">
                 <div class="flex items-center justify-center bg-[#FF6B18] text-white" style="width: 26px; height: 26px; border-radius: 6px;">
                     <img src="{{ asset('assets/images/icons/courthouse.svg') }}" alt="icon" style="width: 14px; height: 14px; filter: invert(1);" />

@@ -1,68 +1,107 @@
 <?php
-
+// ============================================
+// GALERY CONTROLLER (SUDAH LENGKAP)
+// ============================================
 namespace App\Http\Controllers;
 
 use App\Models\Galery;
-use App\Models\Kategori;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class GaleryController extends Controller
 {
+    /**
+     * Display a listing of galleries (PUBLIC)
+     */
     public function index()
     {
-        $galeris = Galery::with(['kategori', 'fotos'])->latest()->paginate(10);
-        return view('galery.index', compact('galeris'));
+        $galeries = Galery::latest()->paginate(12);
+        return view('galery.index', compact('galeries'));
     }
 
+    /**
+     * Show the form for creating a new gallery (ADMIN)
+     */
     public function create()
     {
-        $kategoris = Kategori::all();
-        return view('galery.create', compact('kategoris'));
+        return view('galery.create');
     }
 
+    /**
+     * Store a newly created gallery in database (ADMIN)
+     */
     public function store(Request $request)
     {
-        $request->validate([
-            'judul'       => 'required|string|max:255',
-            'deskripsi'   => 'nullable|string',
-            'status'      => 'required|in:published,draft',
-            'kategori_id' => 'nullable|exists:kategoris,id',
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        Galery::create($request->only('judul', 'deskripsi', 'status', 'kategori_id'));
+        // Handle upload image
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('galeries', 'public');
+        }
 
-        return redirect()->route('galery.index')->with('success', 'Galeri berhasil ditambahkan!');
+        Galery::create($validated);
+
+        return redirect()->route('galery.index')->with('success', 'Galery berhasil dibuat!');
     }
 
+    /**
+     * Display the specified gallery (PUBLIC)
+     */
     public function show(Galery $galery)
     {
-        $galery->load(['fotos', 'kategori']);
+        $galery->load('fotos'); // Load relasi fotos jika ada
         return view('galery.show', compact('galery'));
     }
 
+    /**
+     * Show the form for editing the specified gallery (ADMIN)
+     */
     public function edit(Galery $galery)
     {
-        $kategoris = Kategori::all();
-        return view('galery.edit', compact('galery', 'kategoris'));
+        return view('galery.edit', compact('galery'));
     }
 
+    /**
+     * Update the specified gallery in database (ADMIN)
+     */
     public function update(Request $request, Galery $galery)
     {
-        $request->validate([
-            'judul'       => 'required|string|max:255',
-            'deskripsi'   => 'nullable|string',
-            'status'      => 'required|in:published,draft',
-            'kategori_id' => 'nullable|exists:kategoris,id',
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $galery->update($request->only('judul', 'deskripsi', 'status', 'kategori_id'));
+        // Handle upload image
+        if ($request->hasFile('image')) {
+            // Hapus image lama
+            if ($galery->image) {
+                Storage::disk('public')->delete($galery->image);
+            }
+            $validated['image'] = $request->file('image')->store('galeries', 'public');
+        }
 
-        return redirect()->route('galery.index')->with('success', 'Galeri berhasil diupdate!');
+        $galery->update($validated);
+
+        return redirect()->route('galery.index')->with('success', 'Galery berhasil diupdate!');
     }
 
+    /**
+     * Delete the specified gallery from database (ADMIN)
+     */
     public function destroy(Galery $galery)
     {
+        // Hapus image jika ada
+        if ($galery->image) {
+            Storage::disk('public')->delete($galery->image);
+        }
+
         $galery->delete();
-        return redirect()->route('galery.index')->with('success', 'Galeri berhasil dihapus!');
+
+        return redirect()->route('galery.index')->with('success', 'Galery berhasil dihapus!');
     }
 }
